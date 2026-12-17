@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WRITE 329: Personal Philosophy of AI Use Brainstorm</title>
+<style>
+:root{
+  --bg:#f6f5f2; --ink:#1f2430; --paper:#ffffff; --muted:#5b6170;
+  --type-app:#0d9488;   /* teal   – AI Application */
+  --type-ethic:#7c3aed; /* violet – Ethical & Rhetorical */
+  --type-acct:#db2777;  /* pink   – Accountability */
+  --bsu:#0033A0;
+}
+*{ box-sizing:border-box; }
+body{ margin:0; font-family:"Segoe UI",system-ui,-apple-system,sans-serif; background:var(--bg); color:var(--ink); }
+
+header{ background:linear-gradient(135deg, #0b3d91, #1e63c9 60%, #3aa0ff); color:white; padding:22px 28px 18px; }
+header h1{ margin:0 0 4px; font-size:1.45rem; letter-spacing:.2px; }
+header p{ margin:0; opacity:.92; font-size:.92rem; }
+
+.controls{ display:flex; flex-wrap:wrap; gap:10px; align-items:center; padding:12px 24px;
+  background:rgba(255,255,255,.96); backdrop-filter:blur(6px); border-bottom:1px solid #ddd;
+  position:sticky; top:0; z-index:20; }
+.controls label{ font-size:.85rem; font-weight:600; color:var(--muted); }
+.controls .spacer{ flex:1 1 auto; }
+
+select, button, input[type="text"]{ font:inherit; font-size:.85rem; padding:7px 11px; border-radius:8px;
+  border:1px solid #ccc; background:white; cursor:pointer; color:var(--ink); }
+input[type="text"]{ cursor:text; }
+select:focus, button:focus-visible, input:focus{ outline:2px solid #3aa0ff; outline-offset:1px; }
+button{ transition:background .15s, transform .1s; }
+button:active{ transform:translateY(1px); }
+button.primary{ background:var(--bsu); color:white; border:none; font-weight:600; padding:10px 18px; }
+button.primary:hover{ background:#002780; }
+button.ghost{ background:transparent; }
+button.ghost:hover{ background:#eee; }
+
+main{ max-width:1240px; margin:0 auto; }
+
+.framing{ margin:16px 24px 0; background:#eef2f8; border:1px solid #d6deeb; border-radius:10px; padding:0; }
+.framing summary{ cursor:pointer; padding:10px 16px; font-weight:700; font-size:.85rem; text-transform:uppercase;
+  letter-spacing:.6px; color:#2b3a55; list-style:none; display:flex; align-items:center; gap:8px; }
+.framing summary::-webkit-details-marker{ display:none; }
+.framing summary::before{ content:"▸"; transition:transform .15s; display:inline-block; }
+.framing[open] summary::before{ transform:rotate(90deg); }
+.framing p{ margin:0; padding:0 18px 14px; font-size:.95rem; line-height:1.55; color:#2b3a55; }
+
+.scenario-box{ margin:14px 24px 0; padding:20px 24px; background:#fff8e1;
+  border-left:6px solid #e0a300; border-radius:10px; font-size:1.06rem; line-height:1.55;
+  box-shadow:0 1px 3px rgba(0,0,0,.06); }
+.scenario-box .eyebrow{ font-size:.72rem; font-weight:700; text-transform:uppercase; letter-spacing:.7px; color:#9a6b00; }
+.scenario-box strong{ display:block; margin:2px 0 8px; font-size:1.28rem; }
+
+.legend{ display:flex; gap:18px; padding:14px 24px 0; font-size:.8rem; flex-wrap:wrap; color:var(--muted); }
+.legend span{ display:inline-flex; align-items:center; gap:6px; }
+.dot{ width:11px; height:11px; border-radius:50%; display:inline-block; }
+
+.section-head{ display:flex; align-items:baseline; justify-content:space-between; padding:10px 24px 6px; }
+.section-head h2{ margin:0; font-size:.95rem; color:var(--muted); text-transform:uppercase; letter-spacing:.6px; }
+.section-head .count{ font-size:.8rem; color:var(--muted); }
+
+.deck-wrap{ padding:0 24px; }
+.deck{ display:flex; flex-wrap:wrap; gap:14px; min-height:90px; padding:14px;
+  background:#eef0ef; border-radius:12px; border:2px dashed #c7cbc9; align-items:flex-start;
+  transition:background .15s, border-color .15s; }
+.deck .empty{ color:#8a8f98; font-size:.88rem; font-style:italic; padding:10px; }
+
+.add-card{ display:flex; flex-wrap:wrap; gap:8px; align-items:center; padding:14px 24px 0; }
+.add-card input[type="text"]{ flex:1 1 280px; }
+.helper{ padding:6px 24px 0; font-size:.78rem; color:#7a7f88; max-width:900px; }
+
+.board{ display:flex; gap:16px; padding:18px 24px 10px; flex-wrap:wrap; }
+.pile{ flex:1 1 0; min-width:260px; border-radius:14px; box-shadow:0 1px 4px rgba(0,0,0,.08);
+  padding:10px; min-height:280px; display:flex; flex-direction:column; gap:10px;
+  border:2px solid transparent; transition:border-color .15s, box-shadow .15s, transform .15s; }
+.pile h3{ margin:0; padding:8px; border-radius:9px; text-align:center; font-size:1rem;
+  display:flex; justify-content:center; align-items:center; gap:8px; }
+.pile h3 .badge{ font-size:.75rem; font-weight:700; background:rgba(255,255,255,.75); border-radius:999px; padding:1px 8px; }
+.pile.likely{ background:#f4fdf7; } .pile.likely h3{ background:#dcfce7; color:#166534; }
+.pile.might{ background:#fffdf0; }  .pile.might h3{ background:#fef9c3; color:#854d0e; }
+.pile.not{ background:#fff6f6; }    .pile.not h3{ background:#fee2e2; color:#991b1b; }
+.pile .empty{ color:#a3a7ae; font-size:.85rem; text-align:center; margin:auto 0; font-style:italic; }
+.pile .card{ width:100%; }
+
+.drop-hover.deck{ background:#e2eaf6; border-color:#3aa0ff; }
+.drop-hover.pile{ border-color:#3aa0ff; box-shadow:0 0 0 4px rgba(58,160,255,.18); }
+
+.card{ position:relative; cursor:grab; background:white; border-radius:10px; padding:13px 15px 12px;
+  width:220px; box-shadow:0 2px 5px rgba(0,0,0,.13); border-left:8px solid #999;
+  touch-action:none; user-select:none; -webkit-user-select:none; transition:box-shadow .15s, transform .15s; }
+.card:hover{ box-shadow:0 4px 12px rgba(0,0,0,.16); transform:translateY(-1px); }
+.card .type-tag{ display:block; font-size:.66rem; font-weight:700; text-transform:uppercase; letter-spacing:.6px; margin-bottom:4px; }
+.card .term{ font-weight:700; line-height:1.3; }
+.card .hint{ display:block; margin-top:7px; font-size:.7rem; text-transform:uppercase; letter-spacing:.4px; opacity:.55; }
+.card .explanation{ display:none; margin-top:8px; font-size:.87rem; color:#444; line-height:1.45;
+  border-top:1px dashed #ddd; padding-top:7px; }
+.card.revealed .hint{ display:none; }
+.card.revealed .explanation{ display:block; }
+.card .custom{ position:absolute; top:8px; right:9px; font-size:.6rem; font-weight:700; text-transform:uppercase;
+  background:#f1f2f4; color:#6b7280; padding:1px 6px; border-radius:999px; }
+.card.t-app{ border-left-color:var(--type-app); }     .card.t-app .type-tag{ color:var(--type-app); }
+.card.t-ethic{ border-left-color:var(--type-ethic); } .card.t-ethic .type-tag{ color:var(--type-ethic); }
+.card.t-acct{ border-left-color:var(--type-acct); }   .card.t-acct .type-tag{ color:var(--type-acct); }
+.card.dragging{ cursor:grabbing; pointer-events:none; z-index:1000; transform:rotate(-2deg) scale(1.04);
+  box-shadow:0 14px 30px rgba(0,0,0,.25); transition:none; }
+.placeholder{ border:2px dashed #b9c2cf; border-radius:10px; background:rgba(255,255,255,.4); }
+
+.summary-wrap{ padding:6px 24px 0; }
+.summary-actions{ display:flex; gap:10px; align-items:center; flex-wrap:wrap; padding:4px 0 10px; }
+.copied{ font-size:.8rem; color:#166534; opacity:0; transition:opacity .2s; }
+.copied.show{ opacity:1; }
+textarea{ width:100%; min-height:240px; font-family:ui-monospace,Consolas,"Courier New",monospace; font-size:.85rem;
+  padding:12px; border-radius:10px; border:1px solid #ccc; background:#fcfcfb; resize:vertical; color:var(--ink); }
+
+footer{ text-align:center; font-size:.75rem; color:#888; padding:16px 12px 28px; }
+
+@media (max-width:640px){
+  header, .controls{ padding-left:14px; padding-right:14px; }
+  .framing, .scenario-box{ margin-left:14px; margin-right:14px; }
+  .legend, .section-head, .deck-wrap, .add-card, .helper, .board, .summary-wrap{ padding-left:14px; padding-right:14px; }
+  .card{ width:100%; }
+  .controls .spacer{ display:none; }
+}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>WRITE 329: Personal Philosophy of AI Use Brainstorm</h1>
+  <p>For the scenario below, sort each card into the pile that fits best. Tap any card to read its description.</p>
+</header>
+
+<div class="controls">
+  <label for="scenarioSelect">Scenario:</label>
+  <select id="scenarioSelect"></select>
+  <button id="randomBtn" class="ghost" type="button">🎲 New random scenario</button>
+  <span class="spacer"></span>
+  <label for="filterSelect">Show:</label>
+  <select id="filterSelect"></select>
+  <button id="resetBtn" class="ghost" type="button">↺ Reset / Reshuffle cards</button>
+</div>
+
+<main>
+  <details class="framing" open>
+    <summary>Context for every scenario</summary>
+    <p>You work at an organization that prides itself on being forward-thinking and technology-engaged. Leadership has not issued a strict AI ban or mandate; instead, the expectation from your supervisor is that you will use generative AI "when appropriate" to stay efficient and competitive. However, because organizational guidelines haven't caught up to rapid changes in AI tools, where those ethical, legal, and stylistic boundaries lie is largely left up to your professional judgment.</p>
+  </details>
+
+  <div class="scenario-box" id="scenarioBox" aria-live="polite"></div>
+
+  <div class="legend" id="legend"></div>
+
+  <div class="section-head">
+    <h2>Deck</h2>
+    <span class="count" id="deckCount"></span>
+  </div>
+  <div class="deck-wrap">
+    <div class="deck" id="deck" data-zone="deck"></div>
+  </div>
+
+  <div class="add-card">
+    <input type="text" id="customText" placeholder="Add a custom card..." maxlength="140">
+    <select id="customType"></select>
+    <button id="addBtn" type="button">+ Add card</button>
+  </div>
+  <div class="helper">A custom card is added to the deck above (not directly to the summary). Drag it into a pile like any other card, and it will then be included when you build the summary.</div>
+
+  <div class="board">
+    <div class="pile likely" data-zone="likely"><h3>Likely to Apply <span class="badge" data-badge="likely">0</span></h3><div class="pile-body" data-body="likely"></div></div>
+    <div class="pile might" data-zone="might"><h3>Might Apply <span class="badge" data-badge="might">0</span></h3><div class="pile-body" data-body="might"></div></div>
+    <div class="pile not" data-zone="not"><h3>Would Not Apply <span class="badge" data-badge="not">0</span></h3><div class="pile-body" data-body="not"></div></div>
+  </div>
+
+  <div class="summary-wrap">
+    <div class="summary-actions">
+      <button id="summaryBtn" class="primary" type="button">Build Summary</button>
+      <button id="copyBtn" class="ghost" type="button">Copy summary</button>
+      <span class="copied" id="copied">Copied!</span>
+    </div>
+    <textarea id="summary" readonly placeholder="Click “Build Summary” to generate a plain-text readout you can paste into a shared slide or chat."></textarea>
+  </div>
+</main>
+
+<footer>Card sort built for WRITE 329 at Boise State University. Nothing is saved: refreshing reshuffles the cards and may reassign the scenario.</footer>
+
+<script>
+(function(){
+  "use strict";
+
+  /* ---------- DATA ---------- */
+  const TYPES = [
+    { key:"app",   label:"AI Application",        short:"AI Application" },
+    { key:"ethic", label:"Ethical & Rhetorical Consideration", short:"Ethical & Rhetorical" },
+    { key:"acct",  label:"Accountability",        short:"Accountability" }
+  ];
+  const TYPE_ORDER = TYPES.map(t => t.key);
+  const typeByKey = Object.fromEntries(TYPES.map(t => [t.key, t]));
+
+  const PILES = [
+    { key:"likely", label:"Likely to Apply" },
+    { key:"might",  label:"Might Apply" },
+    { key:"not",    label:"Would Not Apply" }
+  ];
+
+  const CARD_DATA = [
+    { type:"app", term:"Full Refusal / Human-Only Workflow", explain:"Decline to use generative AI for any part of the task, relying entirely on your own drafting, research, and traditional tools (word processor, notes, peers)." },
+    { type:"app", term:"Low-Stakes Brainstorming & Angle Generation", explain:"Prompt AI for a list of rough concepts, metaphors, or structural angles to break writer's block, then write all actual prose yourself." },
+    { type:"app", term:"Outlining & Information Sorting", explain:"Feed raw notes or structural goals into AI to organize headings, timelines, or checklists before drafting." },
+    { type:"app", term:"First-Draft Prose Generation", explain:"Have AI generate a complete rough draft or core paragraphs, then heavily edit and rewrite the output to fit your voice." },
+    { type:"app", term:"Line-Level Editing & Tone Calibration", explain:"Write the full draft yourself, then ask AI to suggest tighter phrasing, readability adjustments, or shifts in formality." },
+    { type:"app", term:"Audience & Edge-Case Simulation", explain:"Ask AI to roleplay as your target reader (e.g., a skeptical client, a rushed nurse, a confused student) to spot blind spots or confusing sections in your human draft." },
+    { type:"app", term:"Automated Summarization / Condensation", explain:"Use AI to compress dense source material into shorter bullet points before you begin writing." },
+
+    { type:"ethic", term:"Confidentiality & Data Privacy", explain:"Withholding proprietary company files, unreleased specs, or private student/employee details from external AI models." },
+    { type:"ethic", term:"Accuracy & \"Mirage\" Verification", explain:"Independently fact-checking every technical detail, claim, or implication rather than trusting smooth AI phrasing." },
+    { type:"ethic", term:"Human Voice & Emotional Authenticity", explain:"Preserving genuine empathy, personal style, and human accountability—especially when readers expect a real person behind the words." },
+    { type:"ethic", term:"Intellectual Property & Originality", explain:"Avoiding generated language or ideas that might mirror copyrighted work or violate submission/client originality rules." },
+    { type:"ethic", term:"Stakeholder Trust & Reputational Risk", explain:"Considering how your audience (students, employees, clients, patients) would react if they discovered AI helped produce the text." },
+    { type:"ethic", term:"Skill Atrophy vs. Growth", explain:"Weighing whether outsourcing this step to AI robs you of valuable practice in a core skill of your profession." },
+    { type:"ethic", term:"Environmental & Labor Footprint", explain:"Factoring the energy/water costs of data centers and hidden human data-annotation labor into whether the task truly warrants AI use." },
+
+    { type:"acct", term:"Formal Public/Reader-Facing Disclosure", explain:"Include an explicit note on the final document stating which AI tools were used and what role they played." },
+    { type:"acct", term:"Supervisor / Client Transparency", explain:"Inform your manager, editor, or client directly about how AI assisted your workflow, even if the public audience doesn't see a label." },
+    { type:"acct", term:"Peer / Colleague Check-In", explain:"Discuss your planned AI boundaries with teammates or fellow professionals to establish shared norms before submitting." },
+    { type:"acct", term:"Detailed Process & Prompt Log", explain:"Save a private archive of your prompts, AI outputs, and human revisions so you can verify your human oversight if questioned." },
+    { type:"acct", term:"Selective Disclosure (Only If Asked)", explain:"Keep quiet about minor AI assistance unless a supervisor, client, or policy explicitly asks you to declare it." },
+    { type:"acct", term:"No Disclosure Needed (Standard Tool Equivalence)", explain:"Treat AI assistance like spellcheck, a thesaurus, or a calculator that requires no special reporting." },
+    { type:"acct", term:"Documented Refusal / Human-Crafted Verification", explain:"Explicitly note (or keep records showing) that the piece was produced 100% without generative AI to build trust with your audience." }
+  ];
+
+  const SCENARIOS = [
+    { title:"The Medical Software Patch Notes",
+      text:"You are a Junior Technical Writer at a mid-sized health-tech company that builds diagnostic software for hospital nurses. Your engineering lead just dumped 12 pages of dense, jargon-heavy developer changelogs on your desk. You need to translate them into clear, plain-language release notes and a quick-reference troubleshooting guide before tomorrow morning's software rollout. Your manager mentioned in Slack that \"other writers have been using LLMs to summarize dev logs in half the time.\" However, the changelog contains proprietary system architecture details, and an unclear or inaccurate instruction could cause a nurse to misread a diagnostic alert during a shift." },
+    { title:"The Differentiated Writing Unit",
+      text:"You are a high school English teacher at a public institution piloting new \"AI-literate\" classroom initiatives. You are building a 2-week unit on persuasive writing for three sections of students with widely varying reading levels and multilingual backgrounds. By tomorrow morning, you need a unit calendar, two scaffolded reading handouts, discussion prompts, and an analytic grading rubric. Your department chair encouraged faculty to use AI to cut down on unpaid evening prep time. At the same time, you just taught your students a lesson on authentic voice and intellectual honesty, and you worry about feeding student demographic/reading-level notes into a commercial platform." },
+    { title:"The \"Green\" Apparel Pitch",
+      text:"You are a copywriter at a boutique creative agency pitching a major campaign for an outdoor apparel brand trying to rebrand around sustainability. Your creative director wants 15 punchy tagline options, three social media ad concepts, and a rough 30-second video script on the shared board before a 2:00 PM client brainstorm. The agency pays for enterprise AI licenses and expects rapid ideation during pitch weeks. However, the client has previously been accused of \"greenwashing\" (exaggerating eco-friendly claims), and the agency's contract forbids submitting unoriginal or copyrighted material that could trigger legal pushback." },
+    { title:"The Literary Magazine Submission",
+      text:"You are an emerging writer (and part-time editorial assistant) preparing a personal essay/short story for an independent literary journal that pays contributors and explicitly states it publishes \"human-crafted prose.\" Your piece is 90% finished, and the submission window closes tonight at midnight. You have a clunky, meandering middle section that kills the narrative pacing, and your brain feels completely fried after a long workweek. Several peers in your writing group openly use AI as a \"developmental editor\" to diagnose pacing issues and suggest structural fixes, arguing it's no different than workshop feedback. You want the piece to be as sharp as possible, but you don't want to compromise your artistic integrity or violate the journal's ethos." },
+    { title:"The Organizational Restructuring Memo",
+      text:"You are an Internal Communications Specialist at a 400-person logistics company undergoing a major departmental reorganization and a 10% workforce reduction. Working alongside HR and Legal, you need to draft the company-wide announcement email and a manager FAQ document explaining the transition, severance timelines, and team mergers—to be sent out at 8:00 AM tomorrow. Legal has sent over stiff, impenetrable boilerplate language, and HR wants you to \"warm it up\" quickly so they can sign off tonight. The company encourages AI for routine internal emails, but employees are already anxious and distrustful of leadership—and any sign of a canned, robotic \"AI apology\" will leak to the press and crater morale." }
+  ];
+
+  /* ---------- STATE ---------- */
+  let cards = [];        // {id, type, term, explain, location, revealed, custom, seq}
+  let deckOrder = [];    // ids of cards in the deck, in display order
+  let nextId = 1;
+  let seqCounter = 0;
+  let currentScenario = 0;
+  let filter = "all";
+
+  /* ---------- HELPERS ---------- */
+  const $ = sel => document.querySelector(sel);
+  function shuffle(arr){
+    for(let i = arr.length - 1; i > 0; i--){
+      const j = Math.floor(Math.random() * (i + 1));
+      [arr[i], arr[j]] = [arr[j], arr[i]];
+    }
+    return arr;
+  }
+  function el(tag, cls, text){
+    const n = document.createElement(tag);
+    if(cls) n.className = cls;
+    if(text != null) n.textContent = text;
+    return n;
+  }
+  function cardById(id){ return cards.find(c => c.id === id); }
+
+  function buildDeckOrder(){
+    deckOrder = [];
+    TYPE_ORDER.forEach(t => {
+      const group = cards.filter(c => c.type === t && c.location === "deck").map(c => c.id);
+      deckOrder.push(...shuffle(group));
+    });
+  }
+
+  function initCards(){
+    cards = CARD_DATA.map(d => ({ id: nextId++, type:d.type, term:d.term, explain:d.explain,
+      location:"deck", revealed:false, custom:false, seq:0 }));
+    buildDeckOrder();
+  }
+
+  /* ---------- RENDERING ---------- */
+  function renderScenario(){
+    const s = SCENARIOS[currentScenario];
+    const box = $("#scenarioBox");
+    box.innerHTML = "";
+    box.appendChild(el("div", "eyebrow", "Scenario"));
+    box.appendChild(el("strong", null, s.title));
+    box.appendChild(el("div", null, s.text));
+    $("#scenarioSelect").value = String(currentScenario);
+  }
+
+  function makeCardEl(c){
+    const n = el("div", "card t-" + c.type + (c.revealed ? " revealed" : ""));
+    n.dataset.id = c.id;
+    n.setAttribute("role", "button");
+    n.setAttribute("tabindex", "0");
+    n.setAttribute("aria-label", typeByKey[c.type].short + ": " + c.term + (c.explain ? ". Press Enter to " + (c.revealed ? "hide" : "reveal") + " description." : ""));
+    if(c.custom) n.appendChild(el("span", "custom", "Custom"));
+    n.appendChild(el("span", "type-tag", typeByKey[c.type].short));
+    n.appendChild(el("div", "term", c.term));
+    if(c.explain){
+      n.appendChild(el("span", "hint", "Tap to reveal"));
+      n.appendChild(el("div", "explanation", c.explain));
+    }
+    attachPointer(n, c);
+    n.addEventListener("keydown", e => {
+      if((e.key === "Enter" || e.key === " ") && c.explain){
+        e.preventDefault();
+        c.revealed = !c.revealed;
+        renderAll();
+        const again = document.querySelector('.card[data-id="' + c.id + '"]');
+        if(again) again.focus();
+      }
+    });
+    return n;
+  }
+
+  function renderAll(){
+    // Deck (filtered)
+    const deck = $("#deck");
+    deck.innerHTML = "";
+    deckOrder = deckOrder.filter(id => { const c = cardById(id); return c && c.location === "deck"; });
+    const visible = deckOrder.map(cardById).filter(c => filter === "all" || c.type === filter);
+    visible.forEach(c => deck.appendChild(makeCardEl(c)));
+    const inDeck = deckOrder.length;
+    if(visible.length === 0){
+      deck.appendChild(el("div", "empty", inDeck === 0
+        ? "All cards are sorted. Drag a card back here to unsort it."
+        : "No cards of this type left in the deck. Change the Show filter to see the rest."));
+    }
+    $("#deckCount").textContent = inDeck + (inDeck === 1 ? " card" : " cards") + " left"
+      + (filter !== "all" ? " · showing " + visible.length : "");
+
+    // Piles (never filtered)
+    PILES.forEach(p => {
+      const body = document.querySelector('[data-body="' + p.key + '"]');
+      body.innerHTML = "";
+      body.style.display = "flex"; body.style.flexDirection = "column"; body.style.gap = "10px"; body.style.flex = "1";
+      const inPile = cards.filter(c => c.location === p.key).sort((a,b) => a.seq - b.seq);
+      if(inPile.length === 0) body.appendChild(el("div", "empty", "Drop cards here"));
+      inPile.forEach(c => body.appendChild(makeCardEl(c)));
+      document.querySelector('[data-badge="' + p.key + '"]').textContent = inPile.length;
+    });
+  }
+
+  /* ---------- POINTER-EVENT DRAG / TAP ---------- */
+  const DRAG_THRESHOLD = 6;
+  let hoverZone = null;
+
+  function zoneAt(x, y){
+    const under = document.elementFromPoint(x, y);
+    return under ? under.closest("[data-zone]") : null;
+  }
+  function setHover(z){
+    if(hoverZone === z) return;
+    if(hoverZone) hoverZone.classList.remove("drop-hover");
+    hoverZone = z;
+    if(hoverZone) hoverZone.classList.add("drop-hover");
+  }
+
+  function attachPointer(node, c){
+    node.addEventListener("pointerdown", e => {
+      if(e.pointerType === "mouse" && e.button !== 0) return;
+      const startX = e.clientX, startY = e.clientY;
+      let dragging = false, offX = 0, offY = 0, placeholder = null;
+      try { node.setPointerCapture(e.pointerId); } catch(_){}
+
+      const onMove = ev => {
+        if(!dragging){
+          if(Math.hypot(ev.clientX - startX, ev.clientY - startY) < DRAG_THRESHOLD) return;
+          dragging = true;
+          const r = node.getBoundingClientRect();
+          offX = startX - r.left; offY = startY - r.top;
+          placeholder = el("div", "placeholder");
+          placeholder.style.width = r.width + "px";
+          placeholder.style.height = r.height + "px";
+          node.parentNode.insertBefore(placeholder, node);
+          node.style.width = r.width + "px";
+          node.style.position = "fixed";
+          node.style.margin = "0";
+          node.classList.add("dragging");
+        }
+        ev.preventDefault();
+        node.style.left = (ev.clientX - offX) + "px";
+        node.style.top = (ev.clientY - offY) + "px";
+        lastX = ev.clientX; lastY = ev.clientY;
+        setHover(zoneAt(ev.clientX, ev.clientY));
+        if(!scrollRaf) scrollRaf = requestAnimationFrame(autoScroll);
+      };
+
+      // Keep scrolling while the card is held near the top/bottom edge
+      let lastX = startX, lastY = startY, scrollRaf = 0;
+      const autoScroll = () => {
+        scrollRaf = 0;
+        if(!dragging) return;
+        const edge = 80, topEdge = 70 + edge; // allow for the sticky control bar
+        let dy = 0;
+        if(lastY > window.innerHeight - edge) dy = Math.ceil((lastY - (window.innerHeight - edge)) / edge * 18);
+        else if(lastY < topEdge) dy = -Math.ceil((topEdge - lastY) / topEdge * 18);
+        if(dy){
+          window.scrollBy(0, dy);
+          setHover(zoneAt(lastX, lastY));
+          scrollRaf = requestAnimationFrame(autoScroll);
+        }
+      };
+
+      const finish = (ev, cancelled) => {
+        node.removeEventListener("pointermove", onMove);
+        node.removeEventListener("pointerup", onUp);
+        node.removeEventListener("pointercancel", onCancel);
+        try { node.releasePointerCapture(ev.pointerId); } catch(_){}
+        setHover(null);
+        if(scrollRaf){ cancelAnimationFrame(scrollRaf); scrollRaf = 0; }
+        if(!dragging){
+          if(!cancelled && c.explain){ c.revealed = !c.revealed; }
+          renderAll();
+          return;
+        }
+        if(!cancelled){
+          const z = zoneAt(ev.clientX, ev.clientY);
+          if(z){
+            const dest = z.dataset.zone;
+            if(dest !== c.location){
+              if(c.location === "deck") deckOrder = deckOrder.filter(id => id !== c.id);
+              if(dest === "deck") deckOrder.push(c.id);
+              c.location = dest;
+              c.seq = ++seqCounter;
+            }
+          }
+        }
+        if(placeholder && placeholder.parentNode) placeholder.parentNode.removeChild(placeholder);
+        renderAll(); // DOM is rebuilt from state: no duplicates, no stray nodes
+      };
+      const onUp = ev => finish(ev, false);
+      const onCancel = ev => finish(ev, true);
+
+      node.addEventListener("pointermove", onMove);
+      node.addEventListener("pointerup", onUp);
+      node.addEventListener("pointercancel", onCancel);
+    });
+  }
+
+  /* ---------- SUMMARY ---------- */
+  function buildSummary(){
+    const s = SCENARIOS[currentScenario];
+    let out = "SCENARIO: " + s.title + "\n" + s.text + "\n\n";
+    PILES.forEach(p => {
+      const inPile = cards.filter(c => c.location === p.key);
+      out += p.label.toUpperCase() + " (" + inPile.length + ")\n";
+      if(inPile.length === 0){ out += "  (no cards)\n\n"; return; }
+      TYPE_ORDER.forEach(t => {
+        const group = inPile.filter(c => c.type === t).sort((a,b) => a.seq - b.seq);
+        group.forEach(c => { out += "  - [" + typeByKey[t].short + "] " + c.term + (c.custom ? " (custom)" : "") + "\n"; });
+      });
+      out += "\n";
+    });
+    $("#summary").value = out.trimEnd();
+  }
+
+  /* ---------- CONTROLS ---------- */
+  function setupControls(){
+    const sSel = $("#scenarioSelect");
+    SCENARIOS.forEach((s, i) => { const o = el("option", null, s.title); o.value = String(i); sSel.appendChild(o); });
+    sSel.addEventListener("change", () => { currentScenario = Number(sSel.value); renderScenario(); });
+
+    $("#randomBtn").addEventListener("click", () => {
+      currentScenario = Math.floor(Math.random() * SCENARIOS.length);
+      renderScenario();
+    });
+
+    const fSel = $("#filterSelect");
+    const allOpt = el("option", null, "All card types"); allOpt.value = "all"; fSel.appendChild(allOpt);
+    TYPES.forEach(t => { const o = el("option", null, t.short + " only"); o.value = t.key; fSel.appendChild(o); });
+    fSel.addEventListener("change", () => { filter = fSel.value; renderAll(); });
+
+    const cType = $("#customType");
+    TYPES.forEach(t => { const o = el("option", null, t.short); o.value = t.key; cType.appendChild(o); });
+
+    const addCard = () => {
+      const input = $("#customText");
+      const text = input.value.trim();
+      if(!text){ input.focus(); return; }
+      const c = { id: nextId++, type: cType.value, term: text, explain: "", location: "deck", revealed:false, custom:true, seq:0 };
+      cards.push(c);
+      deckOrder.push(c.id);
+      input.value = "";
+      if(filter !== "all" && filter !== c.type){ filter = "all"; fSel.value = "all"; }
+      renderAll();
+    };
+    $("#addBtn").addEventListener("click", addCard);
+    $("#customText").addEventListener("keydown", e => { if(e.key === "Enter") addCard(); });
+
+    $("#resetBtn").addEventListener("click", () => {
+      cards.forEach(c => { c.location = "deck"; c.revealed = false; c.seq = 0; });
+      buildDeckOrder();
+      $("#summary").value = "";
+      renderAll();
+    });
+
+    $("#summaryBtn").addEventListener("click", buildSummary);
+
+    $("#copyBtn").addEventListener("click", () => {
+      const ta = $("#summary");
+      if(!ta.value) buildSummary();
+      const flash = () => { const c = $("#copied"); c.classList.add("show"); setTimeout(() => c.classList.remove("show"), 1400); };
+      if(navigator.clipboard && window.isSecureContext){
+        navigator.clipboard.writeText(ta.value).then(flash, () => { ta.select(); document.execCommand("copy"); flash(); });
+      } else { ta.select(); document.execCommand("copy"); flash(); }
+    });
+  }
+
+  function renderLegend(){
+    const lg = $("#legend");
+    TYPES.forEach(t => {
+      const s = el("span");
+      const d = el("span", "dot"); d.style.background = "var(--type-" + t.key + ")";
+      s.appendChild(d);
+      s.appendChild(document.createTextNode(t.label + " (click to reveal)"));
+      lg.appendChild(s);
+    });
+  }
+
+  /* ---------- INIT ---------- */
+  setupControls();
+  renderLegend();
+  initCards();
+  currentScenario = Math.floor(Math.random() * SCENARIOS.length);
+  renderScenario();
+  renderAll();
+})();
+</script>
+</body>
+</html>
