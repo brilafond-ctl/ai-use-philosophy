@@ -144,7 +144,7 @@ footer{ text-align:center; font-size:.75rem; color:#888; padding:16px 12px 28px;
 <main>
   <details class="framing" open>
     <summary>Context for every scenario</summary>
-    <p>You work at an organization that prides itself on being forward-thinking and technology-engaged. Leadership has not issued a strict AI ban or mandate; instead, the expectation from your supervisor is that you will use generative AI "when appropriate" to stay efficient and competitive. However, because organizational guidelines haven't caught up to rapid changes in AI tools, where those ethical, legal, and stylistic boundaries lie is largely left up to your professional judgment.</p>
+    <p>You work at an organization that claims to have a forward-thinking and technology-engaged approach. Leadership has not issued a strict AI ban or mandate; instead, the expectation from your supervisor(s) is that you will use generative AI "when appropriate" to stay efficient and competitive. However, organizational guidelines haven't caught up to rapid changes in AI tools, so where those ethical, legal, and stylistic boundaries lie is largely left up to your professional judgment.</p>
   </details>
 
   <div class="scenario-box" id="scenarioBox" aria-live="polite"></div>
@@ -178,11 +178,11 @@ footer{ text-align:center; font-size:.75rem; color:#888; padding:16px 12px 28px;
       <button id="copyBtn" class="ghost" type="button">Copy summary</button>
       <span class="copied" id="copied">Copied!</span>
     </div>
-    <textarea id="summary" readonly placeholder="Click “Build Summary” to generate a plain-text readout you can paste into a shared slide or chat."></textarea>
+    <textarea id="summary" readonly placeholder="Click “Build Summary” to generate a plain-text summary you can include in your discussion board post."></textarea>
   </div>
 </main>
 
-<footer>Card sort built for WRITE 329 at Boise State University. Nothing is saved: refreshing reshuffles the cards and may reassign the scenario.</footer>
+<footer>Card sorting activity built for WRITE 329 at Boise State University. Nothing is saved: refreshing reshuffles the cards and may reassign the scenario.</footer>
 
 <script>
 (function(){
@@ -212,28 +212,28 @@ footer{ text-align:center; font-size:.75rem; color:#888; padding:16px 12px 28px;
     { type:"app", term:"Audience & Edge-Case Simulation", explain:"Ask AI to roleplay as your target reader (e.g., a skeptical client, a rushed nurse, a confused student) to spot blind spots or confusing sections in your human draft." },
     { type:"app", term:"Automated Summarization / Condensation", explain:"Use AI to compress dense source material into shorter bullet points before you begin writing." },
 
-    { type:"ethic", term:"Confidentiality & Data Privacy", explain:"Withholding proprietary company files, unreleased specs, or private student/employee details from external AI models." },
-    { type:"ethic", term:"Accuracy & \"Mirage\" Verification", explain:"Independently fact-checking every technical detail, claim, or implication rather than trusting smooth AI phrasing." },
-    { type:"ethic", term:"Human Voice & Emotional Authenticity", explain:"Preserving genuine empathy, personal style, and human accountability—especially when readers expect a real person behind the words." },
-    { type:"ethic", term:"Intellectual Property & Originality", explain:"Avoiding generated language or ideas that might mirror copyrighted work or violate submission/client originality rules." },
-    { type:"ethic", term:"Stakeholder Trust & Reputational Risk", explain:"Considering how your audience (students, employees, clients, patients) would react if they discovered AI helped produce the text." },
-    { type:"ethic", term:"Skill Atrophy vs. Growth", explain:"Weighing whether outsourcing this step to AI robs you of valuable practice in a core skill of your profession." },
-    { type:"ethic", term:"Environmental & Labor Footprint", explain:"Factoring the energy/water costs of data centers and hidden human data-annotation labor into whether the task truly warrants AI use." },
+    { type:"ethic", term:"Confidentiality & Data Privacy", explain:"Withhold proprietary company files, unreleased specs, or private student/employee details from external AI models." },
+    { type:"ethic", term:"Accuracy & \"Hallucination\" Verification", explain:"Independently fact-check every technical detail, claim, or implication rather than trusting smooth AI phrasing." },
+    { type:"ethic", term:"Human Voice & Emotional Authenticity", explain:"Preserve genuine empathy, personal style, and human accountability—especially when readers expect a real person behind the words." },
+    { type:"ethic", term:"Intellectual Property & Originality", explain:"Avoid generated language or ideas that might mirror copyrighted work or violate submission/client originality rules." },
+    { type:"ethic", term:"Stakeholder Trust & Reputational Risk", explain:"Consider how your audience (students, employees, clients, patients) would react if they discovered AI helped produce the text." },
+    { type:"ethic", term:"Skill Atrophy vs. Growth", explain:"Weigh whether outsourcing this step to AI robs you of valuable practice in a core skill of your profession." },
+    { type:"ethic", term:"Environmental & Labor Footprint", explain:"Factor the energy/water costs of data centers and hidden human data-annotation labor into whether the task truly warrants AI use." },
 
     { type:"acct", term:"Formal Public/Reader-Facing Disclosure", explain:"Include an explicit note on the final document stating which AI tools were used and what role they played." },
     { type:"acct", term:"Supervisor / Client Transparency", explain:"Inform your manager, editor, or client directly about how AI assisted your workflow, even if the public audience doesn't see a label." },
     { type:"acct", term:"Peer / Colleague Check-In", explain:"Discuss your planned AI boundaries with teammates or fellow professionals to establish shared norms before submitting." },
     { type:"acct", term:"Detailed Process & Prompt Log", explain:"Save a private archive of your prompts, AI outputs, and human revisions so you can verify your human oversight if questioned." },
-    { type:"acct", term:"Selective Disclosure (Only If Asked)", explain:"Keep quiet about minor AI assistance unless a supervisor, client, or policy explicitly asks you to declare it." },
-    { type:"acct", term:"No Disclosure Needed (Standard Tool Equivalence)", explain:"Treat AI assistance like spellcheck, a thesaurus, or a calculator that requires no special reporting." },
+    { type:"acct", term:"Selective Disclosure (Only If Asked)", explain:"Don't mention minor AI assistance unless a supervisor, client, or policy explicitly asks you to declare it." },
+    { type:"acct", term:"No Disclosure Needed", explain:"Treat AI assistance like spellcheck, a thesaurus, or a calculator that requires no special reporting." },
     { type:"acct", term:"Documented Refusal / Human-Crafted Verification", explain:"Explicitly note (or keep records showing) that the piece was produced 100% without generative AI to build trust with your audience." }
   ];
 
   const SCENARIOS = [
     { title:"The Medical Software Patch Notes",
-      text:"You are a Junior Technical Writer at a mid-sized health-tech company that builds diagnostic software for hospital nurses. Your engineering lead just dumped 12 pages of dense, jargon-heavy developer changelogs on your desk. You need to translate them into clear, plain-language release notes and a quick-reference troubleshooting guide before tomorrow morning's software rollout. Your manager mentioned in Slack that \"other writers have been using LLMs to summarize dev logs in half the time.\" However, the changelog contains proprietary system architecture details, and an unclear or inaccurate instruction could cause a nurse to misread a diagnostic alert during a shift." },
+      text:"You are a Junior Technical Writer at a mid-sized health-tech company that builds diagnostic software for hospital nurses. Your engineering lead just dropped off 12 pages of dense, jargon-heavy developer changelogs on your desk. You need to translate them into clear, plain-language release notes and a quick-reference troubleshooting guide before tomorrow morning's software rollout. Your manager mentioned in Slack that \"other writers have been using LLMs to summarize dev logs in half the time.\" However, the changelog contains proprietary system architecture details, and an unclear or inaccurate instruction could cause a nurse to misread a diagnostic alert during a shift." },
     { title:"The Differentiated Writing Unit",
-      text:"You are a high school English teacher at a public institution piloting new \"AI-literate\" classroom initiatives. You are building a 2-week unit on persuasive writing for three sections of students with widely varying reading levels and multilingual backgrounds. By tomorrow morning, you need a unit calendar, two scaffolded reading handouts, discussion prompts, and an analytic grading rubric. Your department chair encouraged faculty to use AI to cut down on unpaid evening prep time. At the same time, you just taught your students a lesson on authentic voice and intellectual honesty, and you worry about feeding student demographic/reading-level notes into a commercial platform." },
+      text:"You are a high school English teacher at a public institution piloting new \"AI-literate\" classroom initiatives. You are building a 2-week unit on persuasive writing for three sections of students with widely varying reading levels and multilingual backgrounds. By tomorrow morning, you need a unit calendar, two scaffolded reading handouts, discussion prompts, and an analytic grading rubric. Your department chair has encouraged faculty to use AI to cut down on unpaid evening prep time. At the same time, you just taught your students a lesson on authentic voice and intellectual honesty, and you worry about feeding student demographic/reading-level notes into a commercial platform." },
     { title:"The \"Green\" Apparel Pitch",
       text:"You are a copywriter at a boutique creative agency pitching a major campaign for an outdoor apparel brand trying to rebrand around sustainability. Your creative director wants 15 punchy tagline options, three social media ad concepts, and a rough 30-second video script on the shared board before a 2:00 PM client brainstorm. The agency pays for enterprise AI licenses and expects rapid ideation during pitch weeks. However, the client has previously been accused of \"greenwashing\" (exaggerating eco-friendly claims), and the agency's contract forbids submitting unoriginal or copyrighted material that could trigger legal pushback." },
     { title:"The Literary Magazine Submission",
